@@ -1,0 +1,765 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Checkout - ShopEase</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #eef2ff, #fdf2f8, #ecfeff);
+            color: #1f2937;
+            min-height: 100vh;
+        }
+
+        /* ================= HEADER ================= */
+
+        header {
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 5px 20px rgba(79, 70, 229, 0.3);
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: white;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: white;
+            margin-left: 25px;
+            font-size: 15px;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+
+        nav a:hover {
+            color: #fde68a;
+        }
+
+        /* ================= MAIN ================= */
+
+        .container {
+            width: 85%;
+            max-width: 1200px;
+            margin: 40px auto;
+        }
+
+        .page-title {
+            margin-bottom: 25px;
+        }
+
+        .page-title h1 {
+            font-size: 36px;
+            color: #312e81;
+            margin-bottom: 8px;
+        }
+
+        .page-title p {
+            color: #64748b;
+        }
+
+        .checkout-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 25px;
+        }
+
+        /* ================= CARDS ================= */
+
+        .card {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(79, 70, 229, 0.12);
+            margin-bottom: 20px;
+            border: 1px solid rgba(124, 58, 237, 0.12);
+        }
+
+        .card h2 {
+            margin-bottom: 20px;
+            font-size: 21px;
+            color: #3730a3;
+        }
+
+        /* ================= FORM ================= */
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .form-group {
+            flex: 1;
+            margin-bottom: 17px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: 600;
+            font-size: 14px;
+            color: #374151;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 13px;
+            border: 2px solid #e0e7ff;
+            border-radius: 9px;
+            font-size: 14px;
+            outline: none;
+            background: #f8faff;
+            transition: 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #7c3aed;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+        }
+
+        /* ================= PAYMENT ================= */
+
+        .payment-option {
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            background: #fafafa;
+            transition: 0.2s;
+        }
+
+        .payment-option:hover {
+            border-color: #8b5cf6;
+            background: #f5f3ff;
+        }
+
+        .payment-option:has(input:checked) {
+            border-color: #6366f1;
+            background: #eef2ff;
+        }
+
+        .payment-option input {
+            margin-right: 10px;
+            accent-color: #6366f1;
+        }
+
+        .payment-option label {
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        /* ================= ORDER SUMMARY ================= */
+
+        .summary-card {
+            background: linear-gradient(160deg, #ffffff, #f5f3ff);
+        }
+
+        .product {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .product-info {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .product-image {
+            width: 58px;
+            height: 58px;
+            background: linear-gradient(135deg, #ddd6fe, #bfdbfe);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+        }
+
+        .product-name {
+            font-weight: 700;
+            color: #312e81;
+        }
+
+        .product-quantity {
+            color: #64748b;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        .product-price {
+            color: #7c3aed;
+            font-weight: bold;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 11px 0;
+        }
+
+        .total {
+            border-top: 2px dashed #c4b5fd;
+            margin-top: 10px;
+            padding-top: 17px;
+            font-size: 21px;
+            font-weight: bold;
+            color: #312e81;
+        }
+
+        .total span:last-child {
+            color: #ea580c;
+        }
+
+        /* ================= BUTTON ================= */
+
+        .place-order {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 18px;
+            box-shadow: 0 7px 18px rgba(79, 70, 229, 0.3);
+            transition: 0.2s;
+        }
+
+        .place-order:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(79, 70, 229, 0.4);
+        }
+
+        /* ================= SUCCESS MESSAGE ================= */
+
+        #message {
+            display: none;
+            padding: 16px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #dcfce7, #d1fae5);
+            color: #166534;
+            text-align: center;
+            font-weight: bold;
+            border: 1px solid #86efac;
+        }
+
+        /* ================= FOOTER ================= */
+
+        footer {
+            text-align: center;
+            padding: 28px;
+            margin-top: 50px;
+            background: linear-gradient(135deg, #312e81, #4c1d95);
+            color: #ddd6fe;
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media (max-width: 800px) {
+
+            .checkout-container {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 0 8px;
+            }
+
+            .container {
+                width: 92%;
+            }
+
+            .page-title h1 {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+
+        <div class="logo">
+            🛍️ ShopEase
+        </div>
+
+        <nav>
+            <a href="#">Home</a>
+            <a href="#">Cart</a>
+            <a href="#">Wishlist</a>
+            <a href="#">Profile</a>
+        </nav>
+
+    </header>
+
+
+    <!-- MAIN -->
+
+    <main class="container">
+
+        <div class="page-title">
+            <h1>💳 Checkout</h1>
+            <p>Complete your order by providing your details below.</p>
+        </div>
+
+
+        <!-- SUCCESS MESSAGE -->
+
+        <div id="message">
+            Order placed successfully! 🎉
+        </div>
+
+
+        <div class="checkout-container">
+
+
+            <!-- LEFT SIDE -->
+
+            <div>
+
+                <!-- CUSTOMER INFORMATION -->
+
+                <div class="card">
+
+                    <h2>📦 Customer Information</h2>
+
+                    <form id="checkoutForm">
+
+                        <div class="form-row">
+
+                            <div class="form-group">
+
+                                <label>Full Name</label>
+
+                                <input
+                                    type="text"
+                                    id="name"
+                                    placeholder="Enter your full name"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label>Email</label>
+
+                                <input
+                                    type="email"
+                                    id="email"
+                                    placeholder="Enter your email"
+                                    required
+                                >
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-row">
+
+                            <div class="form-group">
+
+                                <label>Phone</label>
+
+                                <input
+                                    type="tel"
+                                    id="phone"
+                                    placeholder="Enter phone number"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label>PIN Code</label>
+
+                                <input
+                                    type="text"
+                                    id="pin"
+                                    placeholder="Enter PIN code"
+                                    required
+                                >
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>Address</label>
+
+                            <input
+                                type="text"
+                                id="address"
+                                placeholder="Enter your complete address"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-row">
+
+                            <div class="form-group">
+
+                                <label>City</label>
+
+                                <input
+                                    type="text"
+                                    id="city"
+                                    placeholder="Enter city"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label>State</label>
+
+                                <select id="state" required>
+
+                                    <option value="">
+                                        Select State
+                                    </option>
+
+                                    <option>Karnataka</option>
+                                    <option>Maharashtra</option>
+                                    <option>Tamil Nadu</option>
+                                    <option>Kerala</option>
+                                    <option>Telangana</option>
+                                    <option>Andhra Pradesh</option>
+                                    <option>Delhi</option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+
+                <!-- PAYMENT -->
+
+                <div class="card">
+
+                    <h2>💰 Payment Method</h2>
+
+
+                    <div class="payment-option">
+
+                        <input
+                            type="radio"
+                            name="payment"
+                            id="cod"
+                            value="Cash on Delivery"
+                        >
+
+                        <label for="cod">
+                            💵 Cash on Delivery
+                        </label>
+
+                    </div>
+
+
+                    <div class="payment-option">
+
+                        <input
+                            type="radio"
+                            name="payment"
+                            id="card"
+                            value="Credit/Debit Card"
+                        >
+
+                        <label for="card">
+                            💳 Credit / Debit Card
+                        </label>
+
+                    </div>
+
+
+                    <div class="payment-option">
+
+                        <input
+                            type="radio"
+                            name="payment"
+                            id="upi"
+                            value="UPI"
+                        >
+
+                        <label for="upi">
+                            📱 UPI
+                        </label>
+
+                    </div>
+
+
+                    <div class="payment-option">
+
+                        <input
+                            type="radio"
+                            name="payment"
+                            id="netbanking"
+                            value="Net Banking"
+                        >
+
+                        <label for="netbanking">
+                            🏦 Net Banking
+                        </label>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- RIGHT SIDE -->
+
+            <div>
+
+                <div class="card summary-card">
+
+                    <h2>🛒 Order Summary</h2>
+
+
+                    <!-- PRODUCT 1 -->
+
+                    <div class="product">
+
+                        <div class="product-info">
+
+                            <div class="product-image">
+                                🎧
+                            </div>
+
+                            <div>
+
+                                <div class="product-name">
+                                    Wireless Headphones
+                                </div>
+
+                                <div class="product-quantity">
+                                    Quantity: 1
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="product-price">
+                            ₹1,499
+                        </div>
+
+                    </div>
+
+
+                    <!-- PRODUCT 2 -->
+
+                    <div class="product">
+
+                        <div class="product-info">
+
+                            <div class="product-image">
+                                ⌚
+                            </div>
+
+                            <div>
+
+                                <div class="product-name">
+                                    Smart Watch
+                                </div>
+
+                                <div class="product-quantity">
+                                    Quantity: 1
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="product-price">
+                            ₹2,499
+                        </div>
+
+                    </div>
+
+
+                    <!-- PRICE DETAILS -->
+
+                    <div class="summary-row">
+
+                        <span>Subtotal</span>
+
+                        <span>
+                            ₹3,998
+                        </span>
+
+                    </div>
+
+
+                    <div class="summary-row">
+
+                        <span>🚚 Delivery</span>
+
+                        <span>
+                            ₹50
+                        </span>
+
+                    </div>
+
+
+                    <div class="summary-row total">
+
+                        <span>
+                            Total
+                        </span>
+
+                        <span>
+                            ₹4,048
+                        </span>
+
+                    </div>
+
+
+                    <button
+                        type="button"
+                        class="place-order"
+                        onclick="placeOrder()"
+                    >
+                        Place Order 🎉
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+            © 2026 ShopEase. All rights reserved.
+        </p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        function placeOrder() {
+
+            const form =
+                document.getElementById("checkoutForm");
+
+            const payment =
+                document.querySelector(
+                    'input[name="payment"]:checked'
+                );
+
+
+            // Validate customer information
+
+            if (!form.checkValidity()) {
+
+                form.reportValidity();
+
+                return;
+
+            }
+
+
+            // Validate payment selection
+
+            if (!payment) {
+
+                alert(
+                    "Please select a payment method."
+                );
+
+                return;
+
+            }
+
+
+            // Show success message
+
+            const message =
+                document.getElementById("message");
+
+            message.style.display = "block";
+
+
+            message.innerText =
+                "🎉 Order placed successfully! Payment Method: "
+                + payment.value;
+
+
+            // Scroll to success message
+
+            message.scrollIntoView({
+                behavior: "smooth"
+            });
+
+        }
+
+    </script>
+
+</body>
+</html>
+```
