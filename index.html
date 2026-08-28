@@ -3,13 +3,289 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ShopKart</title>
-    <link rel="stylesheet" href="style.css"></link>
-</head>
-<body>
-    <!-- Provide you code here -->
-    <h1>ShopKart</h1>
 
-    <script src="script.js"></script>
+    <title>Offers & Coupons | ShopKart</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            <a href="index.html">ShopKart</a>
+        </div>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="#">Products</a>
+            <a href="offers.html" class="active">Offers</a>
+            <a href="#">Cart</a>
+        </div>
+
+    </nav>
+
+
+    <!-- ================= HERO BANNER ================= -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <span class="tag">🔥 LIMITED TIME OFFERS</span>
+
+            <h1>Big Savings, Bigger Smiles!</h1>
+
+            <p>
+                Grab amazing deals and exclusive discounts
+                before they're gone.
+            </p>
+
+            <a href="#coupons" class="hero-btn">
+                Explore Offers
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= OFFER BANNERS ================= -->
+
+    <section class="offer-banner-section">
+
+        <div class="section-heading">
+            <h2>🔥 Hot Offers</h2>
+            <p>Don't miss out on these amazing deals!</p>
+        </div>
+
+
+        <div class="offer-banners">
+
+            <div class="offer-banner banner-one">
+
+                <div>
+                    <h3>Summer Sale</h3>
+                    <p>Up to <strong>50% OFF</strong></p>
+                    <span>On selected products</span>
+                </div>
+
+                <i class="fa-solid fa-bag-shopping"></i>
+
+            </div>
+
+
+            <div class="offer-banner banner-two">
+
+                <div>
+                    <h3>New User Offer</h3>
+                    <p>Get <strong>20% OFF</strong></p>
+                    <span>On your first order</span>
+                </div>
+
+                <i class="fa-solid fa-gift"></i>
+
+            </div>
+
+
+            <div class="offer-banner banner-three">
+
+                <div>
+                    <h3>Free Delivery</h3>
+                    <p>On orders above <strong>₹999</strong></p>
+                    <span>Shop more, save more!</span>
+                </div>
+
+                <i class="fa-solid fa-truck"></i>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= COUPONS ================= -->
+
+    <section class="coupon-section" id="coupons">
+
+        <div class="section-heading">
+
+            <h2>🎟️ Available Coupons</h2>
+
+            <p>Use these coupon codes to save money!</p>
+
+        </div>
+
+
+        <div class="coupon-container">
+
+
+            <!-- Coupon 1 -->
+
+            <div class="coupon-card">
+
+                <div class="discount">
+                    <span>10%</span>
+                    <p>OFF</p>
+                </div>
+
+                <div class="coupon-info">
+
+                    <h3>SAVE10</h3>
+
+                    <p>Get 10% discount on your order</p>
+
+                    <small>
+                        <i class="fa-regular fa-calendar"></i>
+                        Valid until 30 August 2026
+                    </small>
+
+                </div>
+
+                <button class="copy-btn">
+                    <i class="fa-regular fa-copy"></i>
+                    Copy Code
+                </button>
+
+            </div>
+
+
+
+            <!-- Coupon 2 -->
+
+            <div class="coupon-card">
+
+                <div class="discount">
+                    <span>20%</span>
+                    <p>OFF</p>
+                </div>
+
+                <div class="coupon-info">
+
+                    <h3>SAVE20</h3>
+
+                    <p>Get 20% discount on your order</p>
+
+                    <small>
+                        <i class="fa-regular fa-calendar"></i>
+                        Valid until 30 August 2026
+                    </small>
+
+                </div>
+
+                <button class="copy-btn">
+                    <i class="fa-regular fa-copy"></i>
+                    Copy Code
+                </button>
+
+            </div>
+
+
+
+            <!-- Coupon 3 -->
+
+            <div class="coupon-card">
+
+                <div class="discount">
+                    <span>30%</span>
+                    <p>OFF</p>
+                </div>
+
+                <div class="coupon-info">
+
+                    <h3>SHOP30</h3>
+
+                    <p>Get 30% discount on selected items</p>
+
+                    <small>
+                        <i class="fa-regular fa-calendar"></i>
+                        Valid until 15 September 2026
+                    </small>
+
+                </div>
+
+                <button class="copy-btn">
+                    <i class="fa-regular fa-copy"></i>
+                    Copy Code
+                </button>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= APPLY COUPON ================= -->
+
+    <section class="apply-coupon">
+
+        <div class="apply-box">
+
+            <div class="apply-text">
+
+                <h2>Have a Coupon Code?</h2>
+
+                <p>
+                    Enter your coupon code below and unlock
+                    amazing discounts!
+                </p>
+
+            </div>
+
+
+            <div class="coupon-input">
+
+                <input
+                    type="text"
+                    id="couponCode"
+                    placeholder="Enter coupon code"
+                >
+
+                <button id="applyCoupon">
+                    Apply Coupon
+                </button>
+
+            </div>
+
+
+            <!-- Message -->
+
+            <p id="couponMessage"></p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <div class="footer-logo">
+            <h2>ShopKart</h2>
+            <p>Your favourite online shopping destination.</p>
+        </div>
+
+        <p class="copyright">
+            © 2026 ShopKart. All Rights Reserved.
+        </p>
+
+    </footer>
+
+
+    <script src="offers.js"></script>
+
 </body>
 </html>
